@@ -1,5 +1,5 @@
 // Backend API Base URL
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = "https://vehicle-service-booking-garage.onrender.com";
 
 // Read saved authentication data
 const token = localStorage.getItem("token");
@@ -122,7 +122,7 @@ async function loadLandingServices() {
             </div>
         `).join("");
     } catch {
-        landingServicesGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Connect the backend at <code>http://localhost:5000</code> to view live service pricing.</div>`;
+        landingServicesGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Unable to load live service pricing right now. Please try again shortly.</div>`;
     }
 }
 

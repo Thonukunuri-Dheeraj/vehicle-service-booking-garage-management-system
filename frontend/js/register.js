@@ -1,5 +1,5 @@
 // Backend API Base URL
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = "https://vehicle-service-booking-garage.onrender.com";
 
 // Get HTML elements
 const registerForm = document.getElementById("registerForm");
@@ -124,7 +124,7 @@ registerForm.addEventListener("submit", async (event) => {
     } catch (error) {
         console.error("Registration Error:", error);
         showMessage(
-            "Unable to connect to the server. Please make sure the backend is running on http://localhost:5000.",
+            "Unable to connect to the server. Please make sure the backend is online.",
             "error"
         );
     } finally {
