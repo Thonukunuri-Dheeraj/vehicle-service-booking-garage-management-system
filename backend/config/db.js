@@ -1,6 +1,4 @@
 const path = require("path");
-const sqlite3 = require("sqlite3");
-const { open } = require("sqlite");
 const { createClient } = require("@libsql/client");
 
 let tursoClient = null;
@@ -152,6 +150,10 @@ async function connectDB() {
     }
 
     // Local development fallback using existing SQLite database
+    // Lazy-load sqlite3/sqlite only here so production (Turso) never loads native node_sqlite3.node
+    const sqlite3 = require("sqlite3");
+    const { open } = require("sqlite");
+
     const db = await open({
         filename: path.join(__dirname, "../database/garage.db"),
         driver: sqlite3.Database
